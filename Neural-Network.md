@@ -1,6 +1,6 @@
 
 #### Note
-###### Don't Train Large models on Client Side , JSinterops are performance costly at the moment.
+###### Don't Train with Large Dataset on Client Side , JSinterops are performance costly at the moment.
 
 ## Neural Network 
 
