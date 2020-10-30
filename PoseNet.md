@@ -1,11 +1,13 @@
 ## PoseNet
 
 ```razor
+@* On Top Add Runtime *@
+@inject IJSInProcessRuntime  Runtime
 
-@page "/posenet"
-@inject IJSRuntime Runtime
+@* Add an Image reference *@
 <img src="https://static.photocdn.pt/images/articles/2019/07/24/images/articles/2019/07/22/poses_for_men_back_lean.jpg"
      crossorigin="anonymous" @ref="refer"/>
+
 @code
 {
     ML5.PoseNet net;
@@ -19,7 +21,7 @@
             Console.WriteLine(poses[0].pose.nose.confidence);
             Console.WriteLine(poses[0].pose.nose.x);
             Console.WriteLine(poses[0].pose.nose.y);
-
+            @*...... more parts can be accessed similarly *@
         };
         base.OnInitialized();
     }
