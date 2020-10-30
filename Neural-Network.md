@@ -1,13 +1,13 @@
 
 #### Note
-###### Don't Train with Large Dataset on Client Side , JSinterops are performance costly at the moment.
+###### Don't Train with very Large Dataset on Client Side 
 
 ## Neural Network 
 
-make sure you have added below ``` IJSRuntime ``` on top of your  ``` .razor``` file 
+make sure you have added below ``` IJSInProcessRuntime ``` on top of your  ``` .razor``` file 
 
 ```razor
-@inject IJSRuntime JSRuntime
+@inject IJSInProcessRuntime Runtime
 ```
 
 
@@ -15,7 +15,7 @@ make sure you have added below ``` IJSRuntime ``` on top of your  ``` .razor``` 
  
  ```C# 
          //inputs and outputs
-        NeuralNetwork net = new NeuralNetwork(JSRuntime, 2,3);
+        NeuralNetwork net = new NeuralNetwork(Runtime, 2,3);
  ```
  ```C#
  NeuralNetworkOptions options = new NeuralNetworkOptions()
@@ -25,7 +25,7 @@ make sure you have added below ``` IJSRuntime ``` on top of your  ``` .razor``` 
             hiddenUnits=3,
             task = NetworkTask.classification
 };
-NeuralNetwork net = new NeuralNetwork(JSRuntime, options);
+NeuralNetwork net = new NeuralNetwork(Runtime, options);
  ```
   Custom Network Options
 
@@ -60,7 +60,7 @@ NeuralNetwork net = new NeuralNetwork(JSRuntime, options);
         };
         
         //Create Object
-        NeuralNetwork net = new NeuralNetwork(JSRuntime, options);
+        NeuralNetwork net = new NeuralNetwork(Runtime, options);
 
 
  ```
