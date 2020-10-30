@@ -1,5 +1,13 @@
 #### Object Detector
 
+
+make sure you have added below ``` IJSInProcessRuntime ``` on top of your  ``` .razor``` file 
+
+```razor
+@inject IJSInProcessRuntime Runtime
+```
+
+
 razor code
 
 ```html
