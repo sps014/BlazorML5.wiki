@@ -2,7 +2,7 @@
 
 Install The Nuget Package ``` BlazorML5```
 ```Nuget
-Install-Package BlazorML5 -Version 1.0.3
+Install-Package BlazorML5 -Version 1.0.6
 ```
 
 ### Usage
@@ -27,10 +27,19 @@ import parts you need
 
 ```
 
+In Blazor WASM goto ``` program.cs ``` file and in  ``` Main() ``` add
+```cs
+  builder.Services.AddSingleton(serviceProvider => (IJSInProcessRuntime)serviceProvider.GetRequiredService<IJSRuntime>());
+```
+or if you are on Blazor Server goto ``` Startup.cs ``` file and in ``` ConfigureServices() ``` add
+```cs
+  builder.Services.AddSingleton(serviceProvider => (IJSInProcessRuntime)serviceProvider.GetRequiredService<IJSRuntime>());
+```
+
 on top of your  ``` .razor ``` file add always add
 
 ```razor
-@inject IJSRuntime JSRuntime
+@inject IJSInProcessRuntime Runtime
 ```
 
 you are good to go. 🥇 
