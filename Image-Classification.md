@@ -1,4 +1,12 @@
 #### Image Classifier
+
+
+make sure you have added below ``` IJSInProcessRuntime ``` on top of your  ``` .razor``` file 
+
+```razor
+@inject IJSInProcessRuntime Runtime
+```
+
  
  1. Creating Classifier
   ```C#
