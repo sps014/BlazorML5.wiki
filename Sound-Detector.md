@@ -2,8 +2,7 @@
 
 ```razor
 
-@page "/SoundClassifier"
-@inject IJSRuntime Runtime
+@inject IJSInProcessRuntime  Runtime
 
 <p>You can try saying One,Two...Nine </p>
 <b>@Result</b>
@@ -16,7 +15,7 @@
     protected override void OnInitialized()
     {
         classifier = new ML5.SoundClassifier(Runtime, ML5.SoundModel.SpeechCommands18w);
-        //classifier = new ML5.SoundClassifier(Runtime, "path");
+        classifier = new ML5.SoundClassifier(Runtime, path); @* for custom model *@
         classifier.OnModelLoad += ModelLoad;
         classifier.OnClassification += OnResult;
         base.OnInitialized();
@@ -28,6 +27,7 @@
     private void OnResult(string err,ML5.CResult[] res)
     {
         Result = res[0].label;
+       //re render dom
         StateHasChanged();
     }
 }
