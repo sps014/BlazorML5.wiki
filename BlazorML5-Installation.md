@@ -3,7 +3,7 @@
 Install The Nuget Package ``` BlazorML5```
 ```Nuget
 Install-Package BlazorML5
-
+```
 ### Usage
 
 
@@ -16,8 +16,8 @@ on top of your  ``` .razor ``` file add always add
 @using BlazorML5.Text
 @inject IJSRuntime runtime
 ```
-Now on Initialize Libary
-``cs
+Now on Initialize Lib
+```cs
  protected override async Task OnInitializedAsync()
     {
         await base.OnInitializedAsync();
